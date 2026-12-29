@@ -1,0 +1,7 @@
+# Timing of rainy_night.cpp, one line per shot: name  seconds  speed
+alone     2.8  1
+hear      2.4  1
+shape     2.1  1
+fright    2.0  1
+gus       3.1  1
+together  3.0  1

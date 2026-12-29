@@ -1,0 +1,7 @@
+# start in the film (s)  line
+0.20   Ivy has been waiting for this bus for an hour.
+2.95   Then, she hears something behind her.
+5.28   And it's getting closer.
+6.55   Slowly, she turns around.
+9.75   It's just Gus. He brought her an umbrella.
+12.70  The bus never came. She didn't mind.

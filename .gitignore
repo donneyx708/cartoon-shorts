@@ -1,0 +1,5 @@
+# made again by scripts/short.py
+engine/build/
+out/
+__pycache__/
+.DS_Store
