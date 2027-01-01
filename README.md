@@ -55,7 +55,9 @@ You don't need to know how to animate or code. If something looks off, say so: "
 
 It needs Python 3.9 or newer, a C++20 compiler, FFmpeg with x264, and graphics with OpenGL 4.1. The check tells you what is missing and how to get it. The engine builds itself the first time you make a film.
 
-Tested on a Mac with an Apple chip. There is code for Windows and Linux too, but it has not been tested there yet; reports are welcome.
+Works on a Mac with an Apple chip and on Linux. On Linux, [a user rendered the test pictures](https://github.com/donneyx708/cartoon-shorts/issues/2) on Ubuntu 24.04 (ARM, no graphics card); other Linux setups have not been reported yet. If your Linux has no display, the check tells you what to do.
+
+There is code for Windows too, but it has not been tested there yet. Reports are welcome.
 
 ## Make a film
 
