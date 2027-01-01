@@ -68,6 +68,16 @@ def install_hint(what):
     return {"compiler": "a C++20 compiler (clang or gcc) with the EGL, OpenGL and zlib development files", "ffmpeg": "https://ffmpeg.org/download.html"}[what]
 
 
+def graphics_hint():
+    """What to do when no OpenGL 4.1 context opens. Linux without a screen (a server, a VM) needs different advice."""
+    if sys.platform.startswith("linux") and not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
+        pad = "\n" + " " * 25
+        return ("no OpenGL 4.1 graphics found, and this Linux has no display. Mesa can draw without one:"
+                + pad + "1. Install Mesa's software renderer. On Ubuntu: sudo apt install libegl-mesa0 libgl1-mesa-dri"
+                + pad + "2. In this same shell: export EGL_PLATFORM=surfaceless")
+    return "no OpenGL 4.1 graphics found. Update the graphics driver and run this in a normal desktop session"
+
+
 def cmd_check(a):
     ok = True
 
@@ -90,7 +100,7 @@ def cmd_check(a):
             line(False, "Compiler", f"it turns the scene into a program. Install: {install_hint('compiler')}")
         if compiled:
             r = run([Path(tmp) / "t.exe"], capture_output=True, text=True)
-            line(r.returncode == 0, "Graphics", r.stdout.strip() if r.returncode == 0 else "no OpenGL 4.1 graphics found. Update the graphics driver and run this in a normal desktop session")
+            line(r.returncode == 0, "Graphics", r.stdout.strip() if r.returncode == 0 else graphics_hint())
         else:
             print("  ...      Graphics     is checked once the compiler works")
     if shutil.which("ffmpeg") and shutil.which("ffprobe"):
